@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Darts For Amateurs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="board-stage" aria-label="Interactive dartboard expected value tool">
+        <canvas id="dartboard" width="900" height="900" aria-label="Dartboard with draggable aim circle"></canvas>
+      </section>
+
+      <aside class="control-panel" aria-label="Controls">
+        <div class="brand-block">
+          <p class="eyebrow">Darts For Amateurs</p>
+          <h1>Find your best aim spot</h1>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span class="metric-label">Expected value</span>
+            <strong id="expectedValue">0.00</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Best found</span>
+            <strong id="bestValue">-</strong>
+          </div>
+        </div>
+
+        <label class="slider-control" for="diameterSlider">
+          <span>
+            <strong>Throwing circle diameter</strong>
+            <output id="diameterOutput" for="diameterSlider">60 mm</output>
+          </span>
+          <input id="diameterSlider" type="range" min="4" max="451" value="60" step="1" />
+        </label>
+
+        <div class="button-row">
+          <button id="optimiseButton" type="button">Optimise</button>
+          <button id="resetButton" class="secondary" type="button">Reset</button>
+        </div>
+
+        <dl class="readout">
+          <div>
+            <dt>Aim point</dt>
+            <dd id="aimReadout">T20</dd>
+          </div>
+          <div>
+            <dt>Coordinates</dt>
+            <dd id="coordReadout">0, -107 mm</dd>
+          </div>
+          <div>
+            <dt>Samples</dt>
+            <dd id="sampleReadout">0</dd>
+          </div>
+          <div>
+            <dt>Triples / Doubles</dt>
+            <dd id="multiplierReadout">0% / 0%</dd>
+          </div>
+        </dl>
+
+        <section class="breakdown" aria-label="Hit breakdown">
+          <div class="section-title">
+            <h2>Expected value breakdown</h2>
+          </div>
+          <ol id="breakdownList"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
